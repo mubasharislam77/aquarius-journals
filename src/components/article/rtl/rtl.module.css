@@ -1,0 +1,38 @@
+.nastaliq {
+  --aq-script: var(--font-nastaliq), "Jameel Noori Nastaleeq", "Urdu Typesetting";
+  --aq-leading: 2.2;
+}
+
+.naskh {
+  --aq-script: var(--font-naskh), "Traditional Arabic", "Arabic Typesetting";
+  --aq-leading: 1.9;
+}
+
+.script,
+.script :not(code, kbd, samp, pre, svg, svg *, math, math *, .font-mono, .font-mono *) {
+  font-family: var(--aq-script), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.script.script :is(.font-serif, .font-serif *):not(code, kbd, math, math *, .font-mono) {
+  font-family: var(--aq-script), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.script :is(:global(.aq-editable), :global(.aq-prose), textarea, input, p, li, h1, h2, h3, h4, blockquote) {
+  line-height: var(--aq-leading);
+}
+
+.rtl :is(:global(.aq-editable), :global(.aq-prose), textarea, input:not([type="date"], [type="url"], [type="email"], [type="number"]), p, li, h1, h2, h3, h4, blockquote) {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.rtl.rtl :is(ol, ul) {
+  padding-left: 0;
+  padding-right: 1.4rem;
+}
+
+.rtl :is(code, kbd, .font-mono) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
